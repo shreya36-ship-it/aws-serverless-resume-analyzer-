@@ -1,0 +1,43 @@
+import json
+import boto3
+
+s3 = boto3.client('s3')
+
+SKILLS = ['python', 'java', 'aws', 'sql', 'cloud', 'machine learning', 'data']
+
+def lambda_handler(event, context):
+    bucket = event['Records'][0]['s3']['bucket']['name']
+    key = event['Records'][0]['s3']['object']['key']
+
+    response = s3.get_object(Bucket=bucket, Key=key)
+    content = response['Body'].read().decode('utf-8', errors='ignore').lower()
+
+    found_skills = [skill for skill in SKILLS if skill in content]
+
+    if 'aws' in found_skills or 'cloud' in found_skills:
+        role = 'Cloud Engineer'
+    elif 'machine learning' in found_skills or 'data' in found_skills:
+        role = 'Data Engineer'
+    else:
+        role = 'Software Developer'
+
+    result = {
+        "FileName": key,
+        "Skills": found_skills,
+        "PredictedRole": role
+    }
+
+    output_key = key.split('.')[0] + "_analysis.json"
+
+    s3.put_object(
+        Bucket=bucket,
+        Key=output_key,
+        Body=json.dumps(result, indent=4),
+        ContentType="application/json"
+    )
+
+    return {
+        "statusCode": 200,
+        "body": "Resume analyzed successfully"
+    }
+

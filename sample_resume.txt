@@ -1,0 +1,20 @@
+Technical Skills:
+Python, Java, AWS, SQL, Cloud Computing
+Machine Learning basics, Data Analysis
+
+Projects:
+Smart Resume Analyzer using AWS S3, Lambda, and DynamoDB
+AWS Static Website Hosting using S3
+Emotion Aware Personalized Tutoring System (Demo)
+
+Internship Experience:
+Completed a one month internship focused on cloud computing and full stack development
+
+Achievements:
+Second Prize winner at Sparkathon idea presentation
+Recognized for innovative startup idea at All India Women’s Foundation competition
+
+Career Objective:
+Aspiring Cloud Engineer with strong interest in AWS services, serverless architecture,
+and scalable cloud based solutions.
+
